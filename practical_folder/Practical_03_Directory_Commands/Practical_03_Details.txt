@@ -1,0 +1,94 @@
+Aim:
+
+To execute directory-oriented Linux commands (pwd, cd, mkdir, and rmdir) along with their common options.
+
+Theory:
+
+Linux organizes all files inside a hierarchical directory tree starting from the root directory (/). Directory-oriented utilities allow checking the current path, switching between directories, creating nested folders with specific permissions, and safely deleting empty directories.
+
+Commands and Options:
+
+1. pwd (Print Working Directory)
+
+Prints the full absolute path of the current working directory. Syntax: pwd [OPTION]
+
+-   -L (Logical): Prints the path from $PWD including symbolic link names (default).
+
+-   -P (Physical): Resolves all symbolic links and prints the actual physical directory path.
+
+2. cd (Change Directory)
+
+Changes the current shell working directory. Syntax: cd [OPTION] [DIRECTORY]
+
+-   cd or cd ~: Moves to the current user's home directory ($HOME).
+
+-   cd ..: Moves up one level to the parent directory.
+
+-   cd -: Switches back to the previous working directory ($OLDPWD).
+
+-   cd /: Moves directly to the root directory.
+
+-   -P: Navigates using the physical directory structure instead of following symbolic links.
+
+3. mkdir (Make Directories)
+
+Creates one or more new directories. Syntax: mkdir [OPTIONS] DIRECTORY...
+
+-   -p (--parents): Creates parent directories automatically if they do not exist.
+
+-   -m (--mode): Sets directory permission bits (e.g., 755) at creation time.
+
+-   -v (--verbose): Prints a message for every directory created.
+
+4. rmdir (Remove Empty Directories)
+
+Deletes empty directories only. It acts as a safety check by refusing to delete folders that contain files or subfolders. Syntax: rmdir [OPTIONS] DIRECTORY...
+
+-   -p (--parents): Removes the specified directory and its empty parent directories.
+
+-   -v (--verbose): Prints a message for every directory removed.
+
+-   --ignore-fail-on-non-empty: Suppresses errors when a directory cannot be removed because it is not empty.
+
+Procedure & Commands Executed:
+
+  # Check current working directory (logical and physical)
+  pwd
+  pwd -L
+  pwd -P
+  # Create nested directories with permissions 755
+  mkdir -pv -m 755 app/build/logs/2026
+  # Navigate into and out of directories
+  cd app/build/logs/2026
+  pwd
+  cd ..
+  pwd
+  cd -
+  cd ~
+  # Safely remove empty nested directories
+  rmdir -pv app/build/logs/2026
+
+Sample Output:
+
+  /home/aadhargupta
+  /home/aadhargupta
+  /home/aadhargupta
+  mkdir: created directory 'app'
+  mkdir: created directory 'app/build'
+  mkdir: created directory 'app/build/logs'
+  mkdir: created directory 'app/build/logs/2026'
+  /home/ aadhargupta /app/build/logs/2026
+  /home/ aadhargupta /app/build/logs
+  /home/ aadhargupta /app/build/logs/2026
+  rmdir: removing directory, 'app/build/logs/2026'
+  rmdir: removing directory, 'app/build/logs'
+  rmdir: removing directory, 'app/build'
+  rmdir: removing directory, 'app'
+
+Output Screenshot:
+
+[]
+
+Result:
+
+Directory-oriented commands (pwd, cd, mkdir, and rmdir) and their options were executed and verified successfully.

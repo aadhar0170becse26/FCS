@@ -1,0 +1,146 @@
+Aim:
+
+To inspect Linux memory usage using free and vmstat commands, and analyze dynamic memory allocation in C using sbrk() and malloc().
+
+Theory:
+
+Linux uses a virtual memory architecture based on paging so every process runs inside its own isolated virtual address space.
+
+Pages and Page Tables: Virtual memory is split into fixed-size pages (usually 4 KB). The Memory Management Unit (MMU) translates virtual addresses to physical RAM frames using page tables.
+
+Demand Paging: Allocating memory reserves virtual addresses first; physical RAM pages are assigned only when the program reads or writes to that memory.
+
+Buffers and Page Cache: Unused physical RAM is used by Linux to cache disk blocks for faster file access, and is reclaimed automatically when applications require memory.
+
+1. free Command:
+
+Displays total, used, free, shared, buffer/cache, and available RAM along with swap usage.
+
+  ---------------------------------------------------------------------------------------
+  Flag            Purpose
+  --------------- -----------------------------------------------------------------------
+  -h              Display memory in human-readable units (M = Megabytes, G = Gigabytes)
+
+  -m              Display memory in Megabytes
+
+  -s <sec>        Continuously refresh output every <sec> seconds
+
+  -t              Display a total line combining RAM and Swap
+  ---------------------------------------------------------------------------------------
+
+total: Total installed RAM available to the OS.
+
+used: RAM currently used by running processes.
+
+free: Completely unallocated RAM.
+
+shared: Memory shared across processes (e.g., tmpfs).
+
+buff/cache: Memory used by kernel buffers and disk page cache.
+
+available: Estimated RAM available for starting new programs without swapping.
+
+2. vmstat Command:
+
+Reports process, memory, swap, block I/O, interrupt, and CPU statistics. Example: vmstat 1 5 prints 5 updates at 1-second intervals.
+
+  -------------------------------------------------------------------------------------
+  Section       Column           Description
+  ------------- ---------------- ------------------------------------------------------
+  Procs         r                Runnable processes waiting for CPU time
+
+  Procs         b                Processes in uninterruptible sleep (waiting for I/O)
+
+  Memory        swpd             Virtual memory used (KB)
+
+  Memory        free             Idle memory (KB)
+
+  Memory        buff             Memory used as buffers (KB)
+
+  Memory        cache            Memory used as page cache (KB)
+
+  Swap          si / so          Memory swapped in from / out to disk per second
+
+  IO            bi / bo          Blocks received from / sent to block devices (KB/s)
+
+  System        in / cs          Interrupts and context switches per second
+
+  CPU           us, sy, id, wa   User, kernel, idle, and I/O wait time (%)
+  -------------------------------------------------------------------------------------
+
+3. Memory Allocation Calls (brk, sbrk, mmap, malloc):
+
+brk() / sbrk(): Moves the program break (end address of the heap). Used by malloc() for small allocations (< 128 KB).
+
+mmap(): Maps anonymous memory pages directly into the process address space. Used by malloc() for large allocations (>= 128 KB) and returned immediately to the OS on free().
+
+malloc(): Standard C library allocator that manages memory pools in user space to minimize system call overhead.
+
+Program 1: Tracking Heap Expansion with sbrk() (sbrk_demo.c)
+
+  #include <stdio.h>
+  #include <unistd.h>
+  int main() {
+  void *initial_brk = sbrk(0);
+  printf("Initial program break: %p\n", initial_brk);
+  sbrk(4096);
+  void *new_brk = sbrk(0);
+  printf("After sbrk(4096): %p\n", new_brk);
+  return 0;
+  }
+
+Sample Output:
+
+  Initial program break: 0x55b474c51000
+  After sbrk(4096): 0x55b474c73000
+
+Program 2: Dynamic Heap Allocation Using malloc() and free() (malloc_demo.c)
+
+  #include <stdio.h>
+  #include <stdlib.h>
+  int main() {
+  int *a = (int *)malloc(5 * sizeof(int));
+  if (a == NULL) { perror("malloc failed"); return 1; }
+  for (int i = 0; i < 5; i++) {
+  a[i] = (i + 1) * 10;
+  printf("a[%d] = %d (Address: %p)\n", i, a[i], (void *)&a[i]);
+  }
+  free(a);
+  printf("Memory freed successfully.\n");
+  return 0;
+  }
+
+Sample Output:
+
+  a[0] = 10 (Address: 0x60f8fb958010)
+  a[1] = 20 (Address: 0x60f8fb958014)
+  a[2] = 30 (Address: 0x60f8fb958018) | a[3] = 40 | a[4] = 50 | Memory freed successfully.
+
+Program 3: Page Size & Logical Address Translation (paging_demo.c)
+
+  #include <stdio.h>
+  #include <unistd.h>
+  int main() {
+  long page_size = sysconf(_SC_PAGESIZE);
+  long logical_addr = 5000;
+  long page_num = logical_addr / page_size;
+  long offset = logical_addr % page_size;
+  printf("System Page Size: %ld bytes\n", page_size);
+  printf("Logical Address: %ld -> Page Number: %ld, Offset: %ld\n", logical_addr, page_num, offset);
+  return 0;
+  }
+
+Sample Output:
+
+  System Page Size: 4096 bytes
+  Logical Address: 5000 -> Page Number: 1, Offset: 904
+
+Output Screenshots:
+
+[]
+
+[]
+
+Result:
+
+Linux memory usage was monitored with free and vmstat, and heap expansion, malloc() thresholds, and demand paging were demonstrated using C programs.

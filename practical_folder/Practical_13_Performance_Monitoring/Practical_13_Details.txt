@@ -1,0 +1,84 @@
+Aim:
+
+To analyze Linux system performance by monitoring CPU utilization, memory usage, disk activity, and running processes using top, htop, vmstat, iostat, and free.
+
+Requirements:
+
+Ubuntu Linux system or Virtual Machine and Terminal.
+
+Theory:
+
+Linux provides command-line performance monitoring utilities to inspect CPU utilization, active processes, RAM and swap consumption, and disk read/write rates in real time.
+
+  ---------------------------------------------------------------------------
+  Command         Purpose
+  --------------- -----------------------------------------------------------
+  top             Displays real-time running processes and CPU/memory usage
+
+  htop            Interactive viewer for processes, CPU cores, and memory
+
+  vmstat          Displays CPU, memory, swap, and process statistics
+
+  iostat          Displays CPU and disk input/output statistics
+
+  free            Displays RAM and swap memory usage
+  ---------------------------------------------------------------------------
+
+Procedure & Commands Executed:
+
+Step 1: Open the Terminal in Ubuntu.
+
+Step 2 (Monitor CPU & Processes with top): Run 'top' to view CPU utilization, memory usage, PIDs, and active processes. Press 'q' to exit.
+
+Step 3 (Interactive Monitoring with htop): Install if needed ('sudo apt update && sudo apt install htop') and run 'htop'. Press 'F10' to exit.
+
+Step 4 (System Activity with vmstat): Run 'vmstat' and 'vmstat 2' for updates every 2 seconds. Press 'Ctrl + C' to stop.
+
+Step 5 (Disk Activity with iostat): Install if needed ('sudo apt install sysstat') and run 'iostat' and 'iostat 2'. Press 'Ctrl + C' to stop.
+
+Step 6 (Memory Usage with free): Run 'free -h' to inspect total, used, free, available, and swap memory.
+
+  top
+  sudo apt update && sudo apt install -y htop sysstat
+  htop
+  vmstat 2
+  iostat 2
+  free -h
+
+Sample Output:
+
+  $ free -h
+  total used free shared buff/cache available
+  Mem: 3.3Gi 1.4Gi 384Mi 54Mi 1.8Gi 1.9Gi
+  Swap: 0B 0B 0B
+  $ vmstat 2
+  procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
+  r b swpd free buff cache si so bi bo in cs us sy id wa st
+  0 0 0 393488 48572 1806940 0 0 1333 232 773 1 1 2 97 0 0
+  1 0 0 393488 48572 1806944 0 0 0 2 612 684 1 1 98 0 0
+
+Observation Table:
+
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  S. No.   Command    Parameter Monitored       Observation
+  -------- ---------- ------------------------- ------------------------------------------------------------------------------------------
+  1        top        CPU & Processes           Displayed 244 total tasks, load average 0.54, and 97.6% CPU idle
+
+  2        htop       CPU, Memory & Processes   Showed 4 CPU cores, 1.21 GiB / 3.32 GiB RAM used, and live process tree
+
+  3        vmstat     CPU, Memory & Swap        Displayed runnable processes, ~393 MB free RAM, 1.8 GB cache, and 97-99% idle CPU
+
+  4        iostat     Disk Activity             Displayed disk sda throughput (19.20 tps, 1261.36 kB_read/s, 229.65 kB_wrtn/s)
+
+  5        free -h    Memory & Swap             Displayed 3.3Gi total, 1.4Gi used, 384Mi free, 1.8Gi buff/cache, and 1.9Gi available RAM
+  ----------------------------------------------------------------------------------------------------------------------------------------
+
+Output Screenshots:
+
+[]
+
+[]
+
+Result:
+
+Linux system performance—including CPU utilization, memory usage, disk I/O activity, and running processes—was monitored and analyzed successfully using top, htop, vmstat, iostat, and free.

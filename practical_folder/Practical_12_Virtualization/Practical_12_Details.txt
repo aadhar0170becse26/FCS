@@ -1,0 +1,76 @@
+Aim:
+
+To understand virtualization by creating an Ubuntu Linux virtual machine in Oracle VirtualBox and performing basic Linux operations inside it.
+
+Requirements:
+
+Computer/Laptop (minimum 4 GB RAM recommended), Oracle VirtualBox, Ubuntu Linux ISO file, and Internet connection.
+
+Theory:
+
+Virtualization allows a single physical computer to create and run multiple isolated virtual computers called Virtual Machines (VMs). Each VM behaves like an independent computer with its own operating system, CPU cores, RAM, virtual hard disk, and network connection.
+
+Physical Computer -> Oracle VirtualBox -> Virtual Machine -> Ubuntu Linux
+
+Procedure:
+
+Part A: Creating and Installing the Virtual Machine
+
+Step 1: Download and install Oracle VirtualBox, then open it.
+
+Step 2: Click 'New', enter VM name 'Ubuntu-Lab', select Type 'Linux' and Version 'Ubuntu (64-bit)', and click 'Next'.
+
+Step 3: Allocate 2048 MB (2 GB) of RAM and click 'Next'.
+
+Step 4: Select 'Create a virtual hard disk now' -> 'VDI (VirtualBox Disk Image)' -> 'Dynamically allocated' -> set disk size (~20 GB / 18.35 GB VDI) -> click 'Create'.
+
+Step 5: Select 'Ubuntu-Lab', click 'Start', select the downloaded Ubuntu ISO file, and complete the Ubuntu installation by setting a username and password.
+
+Part B: Running Basic Commands Inside the Virtual Machine
+
+Start Ubuntu-Lab, open the Terminal, and run:
+
+  pwd
+  ls
+  mkdir lab
+  cd lab
+  echo "Virtualization Lab" > test.txt
+  cat test.txt
+  uname -a
+  free -h
+
+Sample Output:
+
+  /home/aadhargupta
+  Virtualization Lab
+  Linux Ubuntu-Lab 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov 6 02:38:04 UTC 2026 x86_64 GNU/Linux
+
+Observation Table:
+
+  ----------------------------------------------------------------------------
+  S. No.   Activity                    Observation
+  -------- --------------------------- ---------------------------------------
+  1        Virtualization software     Oracle VirtualBox
+
+  2        Virtual machine name        Ubuntu-Lab
+
+  3        Guest operating system      Ubuntu Linux (64-bit)
+
+  4        RAM allocated               2048 MB (2 GB)
+
+  5        Virtual disk                18.35 GB (VDI, Dynamically allocated)
+
+  6        Directory created           lab
+
+  7        File created                test.txt
+
+  8        File content                Virtualization Lab
+  ----------------------------------------------------------------------------
+
+Output Screenshot:
+
+[]
+
+Result:
+
+An Ubuntu Linux virtual machine named Ubuntu-Lab was successfully created in Oracle VirtualBox and basic Linux commands were executed inside it, demonstrating virtualization.

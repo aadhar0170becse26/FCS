@@ -1,0 +1,85 @@
+Aim:
+
+To create and configure an Ubuntu Linux virtual machine on Google Cloud and execute basic Linux operations on it.
+
+Theory:
+
+A Virtual Machine (VM) is a software-based computer running on physical or cloud hardware. A cloud-based VM is hosted on a cloud platform such as Google Cloud and accessed remotely over the Internet through a browser-based Linux shell or SSH.
+
+Procedure:
+
+Step 1: Open Google Cloud Console and sign in with an authorized account.
+
+Step 2: Select the active project ('My First Project') and launch the cloud-hosted Linux VM terminal (Cloud Shell).
+
+Step 3: Verify the environment parameters listed below:
+
+  -----------------------------------------------------------------------
+  Parameter              Value
+  ---------------------- ------------------------------------------------
+  VM Name                cloudshell (project-580d66c4-3aac-45a0-aae)
+
+  Operating System       Debian / Ubuntu-compatible GNU/Linux (64-bit)
+
+  Machine Type           Cloud-hosted VM (7.8 GiB RAM, x86_64)
+
+  Boot Disk              119 GB Root Overlay / 4.8 GB Persistent Home
+
+  Network                Default
+  -----------------------------------------------------------------------
+
+Step 4: Confirm the active shell session prompt (saksham210708@cloudshell) in the browser terminal.
+
+Step 5: Execute the following basic Linux commands inside the cloud VM terminal:
+
+  pwd
+  ls
+  mkdir cloudlab
+  cd cloudlab
+  echo "Cloud Computing Lab" > test.txt
+  cat test.txt
+  whoami
+  free -h
+  df -h
+  uname -a
+
+Sample Output:
+
+  /home/aadhargupta
+  Cloud Computing Lab
+  aadhargupta
+  Linux cs-878455920214-default 6.18.55+ #1 SMP Wed Oct 28 16:16:25 UTC 2026 x86_64 GNU/Linux
+
+Observation Table:
+
+  ------------------------------------------------------------------------------------------------------------------------------
+  S. No.   Operation           Command                                 Observed Output / Result
+  -------- ------------------- --------------------------------------- ---------------------------------------------------------
+  1        Current directory   pwd                                     /home/aadhargupta
+
+  2        List files          ls                                      README-cloudshell.txt
+
+  3        Create directory    mkdir cloudlab                          Directory 'cloudlab' created
+
+  4        Change directory    cd cloudlab                             Moved into /home/aadhargupta/cloudlab
+
+  5        Create file         echo "Cloud Computing Lab" > test.txt   File 'test.txt' created
+
+  6        Display file        cat test.txt                            Cloud Computing Lab
+
+  7        Current user        whoami                                  aadhargupta
+
+  8        Memory usage        free -h                                 7.8Gi total, 658Mi used, 5.9Gi free, 7.1Gi available
+
+  9        Disk space          df -h                                   119G root (92% used), 4.8G /home (1% used)
+
+  10       Linux version       uname -a                                Linux cs-878455920214-default 6.18.55+ x86_64 GNU/Linux
+  ------------------------------------------------------------------------------------------------------------------------------
+
+Output Screenshot:
+
+[]
+
+Result:
+
+A cloud-based Linux virtual machine session was successfully accessed on Google Cloud, and basic Linux filesystem, user, memory, storage, and kernel operations were executed and verified.

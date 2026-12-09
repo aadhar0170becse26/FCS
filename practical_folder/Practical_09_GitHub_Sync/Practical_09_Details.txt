@@ -1,0 +1,89 @@
+Aim:
+
+To create a remote repository on GitHub and synchronize local and remote repositories using git remote, git push, git clone, and git pull.
+
+Theory:
+
+GitHub is a cloud-based hosting service for Git repositories. Connecting a local Git repository to a remote GitHub repository enables remote backup, team collaboration, and synchronization across machines. Authentication over HTTPS requires a GitHub Personal Access Token (PAT) or an SSH key.
+
+Procedure & Commands Executed:
+
+Step 1: Create Remote Repository on GitHub
+
+Log in to GitHub (account: zernovian), click the '+' icon in the top-right corner, and select 'New repository'. Enter the repository name 'github-sync-demo', leave README, .gitignore, and license unchecked, and click 'Create repository'. Copy the HTTPS URL (https://github.com/zernovian/github-sync-demo.git).
+
+Step 2: Initialize and Link Local Repository
+
+  mkdir ~/github-sync-demo
+  cd ~/github-sync-demo
+  git init
+  echo "# GitHub Synchronization Lab" > README.md
+  echo "console.log('Sync complete!');" > index.js
+  git add .
+  git commit -m "Initial project setup"
+  git branch -M main
+  git remote add origin https://github.com/zernovian/github-sync-demo.git
+  git remote -v
+
+Step 3: Push Local Commits to GitHub
+
+  git push -u origin main
+
+Step 4: Clone Repository into a Second Folder
+
+  cd ~
+  git clone https://github.com/zernovian/github-sync-demo.git ~/cloned_project
+  cd ~/cloned_project
+  git log --oneline
+
+Step 5: Edit in Cloned Copy and Push
+
+  echo "New line added from secondary environment." >> README.md
+  git add README.md
+  git commit -m "Update README from cloned copy"
+  git push
+
+Step 6: Pull Updates into Original Folder
+
+  cd ~/github-sync-demo
+  git pull origin main
+  cat README.md
+  git log --oneline
+
+Sample Output:
+
+  origin https://github.com/aadhar0170becse26/github-sync-demo.git (fetch)
+  origin https://github.com/aadhar0170becse26/github-sync-demo.git (push)
+  Branch 'main' set up to track remote branch 'main' from 'origin'.
+  From https://github.com/aadhar0170becse26/github-sync-demo
+  * branch main -> FETCH_HEAD
+  1594354 (HEAD -> main, origin/main) Update README from cloned copy
+  b874a61 Initial project setup
+  # GitHub Synchronization Lab
+  New line added from secondary environment.
+
+Summary of Remote Git Commands:
+
+  ------------------------------------------------------------------------------------------------------
+  Command                       Action                                     Notes
+  ----------------------------- ------------------------------------------ -----------------------------
+  git remote add <name> <url>   Links a remote URL to a local alias        Usually named 'origin'
+
+  git remote -v                 Lists configured remote aliases and URLs   Shows fetch and push URLs
+
+  git push <remote> <branch>    Uploads local commits to remote            Use -u on first push
+
+  git clone <url> [dir]         Downloads a full remote repository         Automatically sets 'origin'
+
+  git fetch <remote>            Downloads updates without merging          Safe way to inspect changes
+
+  git pull <remote> <branch>    Fetches and merges remote changes          Combines fetch + merge
+  ------------------------------------------------------------------------------------------------------
+
+Output Screenshots:
+
+[]
+
+Result:
+
+A remote GitHub repository was created, linked to a local repository, pushed, cloned, modified, and synchronized successfully using Git commands.

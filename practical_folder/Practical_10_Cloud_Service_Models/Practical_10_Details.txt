@@ -1,0 +1,66 @@
+Aim:
+
+To study cloud computing service models (IaaS, PaaS, and SaaS) and perform a basic cloud practical activity.
+
+Theory:
+
+1. IaaS (Infrastructure as a Service): Provides virtual machines, storage, networks, and operating systems over the Internet (e.g., Google Compute Engine, Amazon EC2). Simple meaning: rent a virtual server from the cloud.
+
+2. PaaS (Platform as a Service): Provides a ready-to-use platform for developing and deploying applications while the cloud provider manages the servers and OS (e.g., Google App Engine, Azure App Service).
+
+3. SaaS (Software as a Service): Provides complete, ready-to-use applications over the Internet without installation or infrastructure management (e.g., Gmail, Google Docs, Microsoft 365).
+
+Comparison of Cloud Service Models:
+
+  -----------------------------------------------------------------------------------------------
+  Model       Meaning                                                     Example
+  ----------- ----------------------------------------------------------- -----------------------
+  IaaS        Provides computing infrastructure (VMs, storage, network)   Google Compute Engine
+
+  PaaS        Provides a platform to develop and deploy apps              Google App Engine
+
+  SaaS        Provides ready-to-use online software                       Google Docs
+  -----------------------------------------------------------------------------------------------
+
+Procedure:
+
+Part A: IaaS Practical (Google Cloud Virtual Machine Shell)
+
+Step 1: Open Google Cloud Console, select the active project ('My First Project'), and activate the cloud-hosted Linux VM terminal (Cloud Shell).
+
+Step 2: Verify the Linux cloud environment and home directory path.
+
+Step 3: Inside the cloud Linux terminal, run the following commands:
+
+  pwd
+  ls
+  mkdir cloudlab
+  cd cloudlab
+  echo "Hello Cloud" > test.txt
+  cat test.txt
+
+Output:
+
+  /home/saksham210708
+  cloudlab
+  Hello Cloud
+
+Observation: A cloud-hosted Linux virtual machine environment was accessed via browser terminal, and basic Linux filesystem commands ran directly on Google Cloud infrastructure. This demonstrates IaaS.
+
+Part B: PaaS Observation (Google App Engine)
+
+Opened Google App Engine in Google Cloud Console. Developers can build and deploy applications directly onto the managed platform without configuring physical servers or operating systems. This demonstrates PaaS.
+
+Part C: SaaS Observation (Google Docs)
+
+Opened Google Docs in the web browser, created a new document, typed sample text, saved it automatically to the cloud, and checked sharing options without installing any software or managing servers. This demonstrates SaaS.
+
+Output Screenshots:
+
+[]
+
+[]
+
+Result:
+
+The IaaS, PaaS, and SaaS cloud service models were studied. IaaS was practically demonstrated using a cloud virtual machine, while PaaS and SaaS were observed through Google App Engine and Google Docs.

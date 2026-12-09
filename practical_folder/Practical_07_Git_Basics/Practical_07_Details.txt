@@ -1,0 +1,99 @@
+Aim:
+
+To install and configure Git and perform basic version control operations including initializing a repository, staging files, committing changes, checking diffs, and viewing commit history.
+
+Theory:
+
+Git is a Distributed Version Control System (DVCS) used to track changes in source code and project files over time. Files in a Git project move through three main states:
+
+1. Working Directory: Where files are created and edited locally.
+
+2. Staging Area (Index): Where modified files are prepared for the next commit using git add.
+
+3. Local Repository: Where permanent snapshots (commits) are stored using git commit.
+
+Procedure & Commands Executed:
+
+Step 1: Install and Configure Git
+
+  sudo apt update
+  sudo apt install git -y
+  git --version
+  git config --global user.name "aadhar0170becse26"
+  git config --global user.email "aadhar0170.becse26@chitkara.edu.in"
+  git config --global init.defaultBranch main
+  git config --list
+
+Step 2: Initialize Repository and Create Files
+
+  mkdir ~/git_demo
+  cd ~/git_demo
+  git init
+  echo "# Git Fundamentals Demo" > README.md
+  echo "console.log('Hello Git');" > app.js
+  git status
+
+Step 3: Stage and Commit Files
+
+  git add README.md
+  git add .
+  git status
+  git commit -m "Initial commit: Add README.md and app.js"
+  git status
+
+Step 4: Modify File, Check Diff, and Commit Again
+
+  echo "This lab covers basic Git operations." >> README.md
+  git diff
+  git add README.md
+  git commit -m "Update README with lab summary"
+
+Step 5: View Commit History
+
+  git log
+  git log --oneline
+  git log --stat
+
+Sample Output:
+
+  Initialized empty Git repository in /home/aadhargupta/git_demo/.git/
+  On branch main
+  Untracked files: README.md, app.js
+  [main (root-commit) c742211] Initial commit: Add README.md and app.js
+  2 files changed, 2 insertions(+)
+  diff --git a/README.md b/README.md
+  +This lab covers basic Git operations.
+  [main d4a91fe] Update README with lab summary
+  1 file changed, 1 insertion(+)
+  d4a91fe (HEAD -> main) Update README with lab summary
+  c742211 Initial commit: Add README.md and app.js
+
+Summary of Git Commands Used:
+
+  ----------------------------------------------------------------------------------------
+  Command                Description
+  ---------------------- -----------------------------------------------------------------
+  git init               Initializes a new empty Git repository in the current directory
+
+  git status             Shows status of working directory and staging area
+
+  git add <file>         Stages a specific file for the next commit
+
+  git add .              Stages all modified and untracked files in the folder
+
+  git commit -m "msg"    Saves staged changes into repository history
+
+  git diff               Shows line-by-line differences before staging
+
+  git log                Displays full chronological commit history
+
+  git log --oneline      Displays compact one-line commit history
+  ----------------------------------------------------------------------------------------
+
+Output Screenshot:
+
+[]
+
+Result:
+
+Git was configured and basic version control operations—repository initialization, staging, committing, checking diffs, and inspecting commit logs—were performed successfully.

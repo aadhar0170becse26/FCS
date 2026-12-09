@@ -1,0 +1,165 @@
+Aim:
+
+To install and configure Ubuntu Linux in Oracle VM VirtualBox, install and verify the GCC compiler, compile and execute C programs, inspect and modify file timestamps, and automate multi-file C compilation using a Makefile.
+
+Part A: Installation, Configuration & Customization of Linux
+
+Theory:
+
+Linux is a free, open-source, Unix-like operating system kernel first created by Linus Torvalds in 1991. Complete operating systems built around this kernel are called Linux distributions, such as Ubuntu, Debian, and Fedora. Linux is widely used on servers, desktops, mobile devices, and embedded systems because it is stable, secure, and supports many hardware platforms. Oracle VM VirtualBox is a virtualization application that allows installing and running Linux as a virtual machine inside an existing operating system.
+
+Procedure:
+
+1.  Download and install Oracle VM VirtualBox from https://www.virtualbox.org/.
+
+2.  Download the Ubuntu Linux ISO image from the official Ubuntu website.
+
+3.  Open Oracle VM VirtualBox and click the 'New' button.
+
+4.  Enter the VM name (Ubuntu-Lab), select Type as 'Linux', and Version as 'Ubuntu (64-bit)'. Click 'Next'.
+
+5.  Allocate RAM to the virtual machine (e.g., 2048 MB) while keeping enough memory free for the host computer. Click 'Next'.
+
+6.  Select 'Create a virtual hard disk now' and click 'Create'.
+
+7.  Choose 'VDI (VirtualBox Disk Image)' and click 'Next'.
+
+8.  Select 'Dynamically allocated' so the virtual disk only uses physical storage as needed. Click 'Next'.
+
+9.  Choose the folder location (D:\virtualbox), set the disk size (~20 GB), and click 'Create'.
+
+10. Select the created VM and click 'Settings'. Under 'System', set processor cores as needed. Under 'Storage', select the empty optical drive and attach the downloaded Ubuntu ISO file.
+
+11. Click 'Start' to boot from the ISO file. Follow the on-screen setup for language, keyboard layout, timezone, username, and password.
+
+12. After installation completes, eject the ISO image and restart the virtual machine.
+
+Configuration Screenshots:
+
+Output (Ubuntu Running in VirtualBox):
+
+[]
+
+[]
+
+[]
+
+[]Part B: Introduction to GCC Compiler, Compilation & Execution
+
+Theory:
+
+GCC (GNU Compiler Collection) is a free, open-source compiler suite developed by the GNU Project. It supports languages such as C, C++, and Fortran. When compiling a C program, GCC converts human-readable source code into an executable binary through four stages: Preprocessing, Compilation, Assembly, and Linking.
+
+Installing and Verifying GCC:
+
+Step 1: Update the package list using: sudo apt update
+
+[]
+
+Step 2: Install the build-essential package (includes gcc, g++, and make) using: sudo apt install build-essential
+
+[]
+
+Step 3: Verify the installation using: gcc --version
+
+[]
+
+Time Stamping Commands:
+
+Linux records three timestamps for every file: Access time (last read), Modify time (last content edit), and Change time (last metadata or permission change). The 'stat' command displays all timestamps, and 'touch -a -t' or 'touch -m -t' updates access or modify timestamps manually (e.g., mkdir g9 && cd g9, echo "hello g9" > g9.txt, stat g9.txt, touch -a -t 200001181025.16 g9.txt, touch -m -t 200001181025.16 g9.txt).
+
+[]
+
+Compiling and Running a C Program (hello.c):
+
+  #include <stdio.h>
+  int main() {
+  printf("Hello\n");
+  return 0;
+  }
+
+Commands executed:
+
+  gcc hello.c
+  ./a.out
+
+Output:
+
+[]
+
+Part C: Automating Execution Using Makefile
+
+A Makefile automates the compilation of multi-file C programs by tracking file dependencies and recompiling only the files that have changed.
+
+1. calc.h
+
+  int add(int, int);
+  int sub(int, int);
+  int mul(int, int);
+
+2. add.c
+
+  #include "calc.h"
+  int add(int a, int b) {
+  return a + b;
+  }
+
+3. sub.c
+
+  #include "calc.h"
+  int sub(int a, int b) {
+  return a - b;
+  }
+
+4. mul.c
+
+  #include "calc.h"
+  int mul(int a, int b) {
+  return a * b;
+  }
+
+5. main.c
+
+  #include <stdio.h>
+  #include "calc.h"
+  int main() {
+  int a, b, c;
+  printf("Welcome to main\n");
+  a = add(3, 4);
+  printf("Sum is %d\n", a);
+  b = sub(3, 2);
+  printf("Sub is %d\n", b);
+  c = mul(3, 2);
+  printf("Mul is %d\n", c);
+  return 0;
+  }
+
+[]
+
+6. makefile
+
+  test.exe: main.o add.o sub.o mul.o
+  gcc -o test.exe main.o add.o sub.o mul.o
+  main.o: main.c calc.h
+  gcc -c main.c
+  add.o: add.c calc.h
+  gcc -c add.c
+  sub.o: sub.c calc.h
+  gcc -c sub.c
+  mul.o: mul.c calc.h
+  gcc -c mul.c
+  clean:
+  rm -f *.o *.exe
+
+[]
+
+Output (after running make and ./test.exe):
+
+  Welcome to main
+  Sum is 7
+  Sub is 1
+  Mul is 6
+
+Result:
+
+Ubuntu Linux was successfully installed and configured in VirtualBox, GCC was installed and used to compile and execute C programs, file timestamps were inspected and modified, and multi-file compilation was automated using a Makefile.

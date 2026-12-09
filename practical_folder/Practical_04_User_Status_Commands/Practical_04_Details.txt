@@ -1,0 +1,171 @@
+Aim:
+
+To execute basic Linux user status, privilege, system information, help, and terminal control commands along with their options.
+
+Theory:
+
+Linux provides standard administrative and utility commands to identify active users, elevate privileges, inspect kernel and hardware details, monitor uptime and memory, read built-in documentation, and manage terminal sessions.
+
+Commands and Options:
+
+1. User Identity and Session Commands
+
+whoami: Displays the effective username of the current user session.
+
+id [OPTIONS] [USERNAME]: Displays User ID (UID), Group ID (GID), and group memberships.
+
+-   -u: Prints only the numeric User ID (UID).
+
+-   -g: Prints only the primary Group ID (GID).
+
+-   -G: Prints all supplementary Group IDs.
+
+-   -n: Displays names instead of numeric IDs (used with -u, -g, or -G).
+
+who [OPTIONS]: Shows who is currently logged into the system.
+
+-   -H: Prints column headings (NAME, LINE, TIME, COMMENT).
+
+-   -b: Displays the time of the last system boot.
+
+-   -a: Displays all available session information.
+
+tty [OPTIONS]: Prints the device filename of the terminal connected to standard input (e.g., /dev/pts/0).
+
+-   -s: Silent mode; prints nothing and returns only the exit status.
+
+2. Privilege Commands
+
+su [OPTIONS] [USER]: Switches the current terminal session to another user account.
+
+-   - or -l: Starts a login shell for the target user with their environment variables.
+
+-   -c: Runs a single command string as the target user.
+
+sudo [OPTIONS] COMMAND: Runs a command with root (superuser) or another user's privileges.
+
+-   -u <user>: Runs the command as the specified user instead of root.
+
+-   -i: Opens an interactive root login shell.
+
+-   -l: Lists allowed sudo commands for the current user.
+
+-   -v: Refreshes the sudo timestamp cache to extend the timeout.
+
+-   -k: Clears the stored sudo password cache immediately.
+
+3. System Information Commands
+
+uname [OPTIONS]: Prints system and kernel details.
+
+-   -a: Prints all system information.
+
+-   -s: Displays the kernel name (e.g., Linux).
+
+-   -r: Displays the kernel release version.
+
+-   -m: Displays the hardware architecture (e.g., x86_64).
+
+uptime [OPTIONS]: Shows how long the system has been running, logged-in users, and load averages.
+
+-   -p: Displays uptime in a human-readable format.
+
+-   -s: Displays the exact date and time the system started.
+
+free [OPTIONS]: Displays total, used, and free RAM and swap memory.
+
+-   -h: Displays sizes in human-readable units (K, M, G).
+
+-   -m: Displays memory in megabytes.
+
+-   -g: Displays memory in gigabytes.
+
+-   -s <sec>: Refreshes output every <sec> seconds.
+
+hostname [OPTIONS]: Displays or sets the system's network name.
+
+-   -i: Displays the IP address bound to the hostname.
+
+-   -I: Displays all configured IP addresses.
+
+-   -f: Displays the Fully Qualified Domain Name (FQDN).
+
+date [OPTIONS] [+FORMAT]: Displays or sets the system date and time.
+
+-   -u: Displays time in UTC.
+
+-   +"%Y-%m-%d %H:%M:%S": Formats date and time using a custom format.
+
+-   -s "<string>": Sets the system date and time (requires root).
+
+cal [OPTIONS] [[MONTH] YEAR]: Displays a calendar in the terminal.
+
+-   -3: Shows previous, current, and next month side by side.
+
+-   -y: Shows the full calendar for the current year.
+
+-   -j: Shows Julian day numbers (1 to 365).
+
+4. Help and History Commands
+
+man [SECTION] COMMAND: Opens manual pages for commands and system calls.
+
+-   -k <keyword>: Searches manual descriptions for matching keywords.
+
+-   -f <command>: Displays a short single-line summary.
+
+help [OPTIONS] [BUILTIN]: Displays help for Bash built-in commands (like cd, alias, echo).
+
+-   -d: Displays a short description.
+
+-   -m: Displays output in manual-page format.
+
+history [OPTIONS] [N]: Displays the shell command history list.
+
+-   N: Prints only the last N commands.
+
+-   -c: Clears the current command history.
+
+-   -d <offset>: Deletes the history entry at the given line number.
+
+5. Terminal and Power Commands
+
+clear [OPTIONS]: Clears the terminal screen (-x clears screen while keeping scrollback).
+
+reboot [OPTIONS]: Restarts the system (-f forces immediate reboot, -p powers off the system).
+
+Sample Terminal Session & Output:
+
+  $ whoami
+  aadhargupta
+  $ id -un
+  aadhargupta
+  $ who -H
+  NAME LINE TIME COMMENT
+  1000 seat0 2026-11-29 21:58
+  $ tty
+  /dev/pts/0
+  $ uname -a
+  Linux Ubuntu-Lab 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov 6 02:38:04 UTC 2026 x86_64 GNU/Linux
+  $ uptime -p
+  up 9 minutes
+  $ hostname -I
+  10.0.2.15 fd17:625c:f037:2:a00:27ff:fe5f:2bbc
+  $ date +"%Y-%m-%d %H:%M:%S"
+  2026-11-29 22:07:46
+  $ free -h
+  total used free shared buff/cache available
+  Mem: 3.3Gi 1.2Gi 994Mi 55Mi 1.4Gi 2.1Gi
+  Swap: 0B 0B 0B
+  $ history 3
+  91 date +"%Y-%m-%d %H:%M:%S"
+  92 free -h
+  93 history 3
+
+Output Screenshot:
+
+[]
+
+Result:
+
+All basic user status, privilege, system monitoring, help, and terminal control commands were executed and their outputs were observed successfully.
